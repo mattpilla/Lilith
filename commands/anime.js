@@ -77,10 +77,7 @@ module.exports = {
         if (title && media.title.romaji && media.title.romaji.toLowerCase() !== title.toLowerCase()) {
             title = `${title} (${media.title.romaji})`;
         }
-        let studios = null;
-        if (media.studios && media.studios.nodes) {
-            studios = media.studios.nodes.map(studio => studio.name);
-        }
+        const studios = media.studios?.nodes?.map(studio => studio.name);
         const fields = [
             {
                 name: 'Status',
@@ -94,7 +91,7 @@ module.exports = {
                 name: 'Episodes',
                 value: media.episodes,
                 inline: true
-            }]: []), ...(studios ? [{
+            }]: []), ...(studios?.length ? [{
                 name: studios.length === 1 ? 'Studio' : 'Studios',
                 value: studios.join(', '),
                 inline: true
