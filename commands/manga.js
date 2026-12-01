@@ -102,7 +102,7 @@ module.exports = {
         ];
         const embed = new MessageEmbed()
             .setTitle(title)
-            .setDescription(truncateDescription(htmlToMarkdown.translate(media.description)))
+            .setDescription(truncateDescription(htmlToMarkdown.translate(media.description || '')))
             .addFields(fields)
             .setImage(media.coverImage.large)
             .setColor(media.coverImage.color);
